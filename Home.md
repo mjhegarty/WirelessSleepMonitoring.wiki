@@ -7,6 +7,7 @@ Welcome to the WirelessSleepMonitoring wiki!
 |[Sending data from Pi Via Wifi](https://raspberrypi.stackexchange.com/questions/12955/how-do-i-send-data-from-the-raspberry-pi-to-the-pc) | A stack exchange about sending data over wifi using pi and python that might be helpful | 
 | [Xbee buying guide](https://www.sparkfun.com/pages/xbee_guide) | Xbee is an option that we could consider instead of Bluetooth since it seems to be easier to program and more versatile |
 | [Xbee raspberry pi guide](https://www.raspberrypi.org/forums/viewtopic.php?p=600981#p600981) | Tips on how to use Xbee module on raspberry pi|
+| [Xbee arduino library](https://github.com/andrewrapp/xbee-arduino) | Library I might use|
 
 
 
