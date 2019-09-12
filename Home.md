@@ -1,1 +1,14 @@
 Welcome to the WirelessSleepMonitoring wiki!
+
+
+| Links for ECE Stuff       | Desc          |
+| -------------------- |:-------------:| 
+| [Sampling](http://yaab-arduino.blogspot.com/2015/02/fast-sampling-from-analog-input.html) | In depth Guide for sampling on Arduino both with `analogread()` and using ISRs | 
+| | | 
+
+
+|Links for BME Devices   | Desc     |
+| -------------------- |:------------|
+| [ECG Montitor-AD8232](https://learn.sparkfun.com/tutorials/ad8232-heart-rate-monitor-hookup-guide/all) | -Analog output from 0-1023 <br> -3.3V VCC <br> -170 uA typical current draw|
+| [EOG Sensor](https://plux.info/barebone-sensors/404-electrooculography-eog-sensor.html) | -Arduino Compatible <br> -3.3V VCC<br> -3mA typical current draw <br> -±0.81mV range |    
+
