@@ -2,9 +2,10 @@ Welcome to the WirelessSleepMonitoring wiki!
 
 
 | Links for ECE Stuff       | Desc          |
-| -------------------- |:-------------:| 
+| -------------------- |:-------------| 
 | [Sampling](http://yaab-arduino.blogspot.com/2015/02/fast-sampling-from-analog-input.html) | In depth Guide for sampling on Arduino both with `analogread()` and using ISRs | 
-| | | 
+|[Sending data from Pi Via Wifi](https://raspberrypi.stackexchange.com/questions/12955/how-do-i-send-data-from-the-raspberry-pi-to-the-pc) | A stack exchange about sending data over wifi using pi and python that might be helpful | 
+
 
 
 |Links for BME Devices   | Desc     |
