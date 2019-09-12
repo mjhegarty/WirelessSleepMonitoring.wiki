@@ -5,6 +5,7 @@ Welcome to the WirelessSleepMonitoring wiki!
 | -------------------- |:-------------| 
 | [Sampling](http://yaab-arduino.blogspot.com/2015/02/fast-sampling-from-analog-input.html) | In depth Guide for sampling on Arduino both with `analogread()` and using ISRs | 
 |[Sending data from Pi Via Wifi](https://raspberrypi.stackexchange.com/questions/12955/how-do-i-send-data-from-the-raspberry-pi-to-the-pc) | A stack exchange about sending data over wifi using pi and python that might be helpful | 
+| [Xbee buying guide](https://www.sparkfun.com/pages/xbee_guide) | Xbee is an option that we could consider instead of Bluetooth since it seems to be easier to program and more versatile |
 
 
 
