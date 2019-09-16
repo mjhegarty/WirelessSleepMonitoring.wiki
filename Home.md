@@ -8,6 +8,7 @@ Welcome to the WirelessSleepMonitoring wiki!
 | [Xbee buying guide](https://www.sparkfun.com/pages/xbee_guide) | Xbee is an option that we could consider instead of Bluetooth since it seems to be easier to program and more versatile |
 | [Xbee raspberry pi guide](https://www.raspberrypi.org/forums/viewtopic.php?p=600981#p600981) | Tips on how to use Xbee module on raspberry pi|
 | [Xbee arduino library](https://github.com/andrewrapp/xbee-arduino) | Library I might use|
+| [ADC mircontroller](https://www.microchip.com/wwwproducts/en/PIC18F45K50)| Alt to Arduino for ADC |
 
 
 
