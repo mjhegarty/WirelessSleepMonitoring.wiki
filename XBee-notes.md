@@ -1,0 +1,3 @@
+### AT mode vs API mode
+The Xbee has different transmission modes, AT mode aka transparent mode and API mode. 
+AT mode has the programmer enter and receive the data with no interaction with the packet itself, whereas in API mode the programmer packages the data themselves, handling dest address, type of packet, & checksum. Ideally we want to use AT mode since it removes potentials for error that could arise from us doing it ourselves, but depending on how the system interacts with the data we might need to use API mode 
