@@ -9,6 +9,7 @@ Welcome to the WirelessSleepMonitoring wiki!
 | [Xbee raspberry pi guide](https://www.raspberrypi.org/forums/viewtopic.php?p=600981#p600981) | Tips on how to use Xbee module on raspberry pi|
 | [Xbee arduino library](https://github.com/andrewrapp/xbee-arduino) | Library I might use|
 | [ADC mircontroller](https://www.microchip.com/wwwproducts/en/PIC18F45K50)| Alt to Arduino for ADC |
+| [Xbee guide](https://www.jameco.com/Jameco/Products/ProdDS/2171225QuickGuide.pdf)| Guide for programming Xbee |
 
 
 
