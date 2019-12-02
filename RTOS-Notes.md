@@ -45,3 +45,5 @@ Tasks can be in one of 2 main states, running or not running. When running the p
 |uxPriority| The priority at which the task will execute, where 0 is the lowest priority(number syntax choice)|
 |pxCreatedTask| Optional pointer to the task created used for referencing the task. We won't need this so we can just set it to NULL|
 |Return value | either pdPASS or pdFAIL |
+
+#### Scheduling Algorithm 
