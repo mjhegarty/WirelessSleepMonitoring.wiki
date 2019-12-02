@@ -18,7 +18,7 @@ For now I am just going to explain which memory allocation policy we use and dec
 
 ### Memory Allocation
 RTOSs need to allocate memory from the heap like all processes, but unlike normal processes FreeRTOS doesn't just call malloc to get memory and free to get rid of memory.
-There are special functions that the compiler uses called `pvPortMalloc` and `vPortFree`, which can be implemented in 5 different ways. I'm not going to go deep into explaining each of them, only the basic idea and how it is relevant to us
+There are special functions that the compiler uses called `pvPortMalloc` and `vPortFree`, which can be implemented in 5 different ways. I'm not going to go deep into explaining each of them, only the basic idea and how it is relevant to us. Right now I think 4 will be our best bet for what we are trying to do since we will need to use some dynamic memory allocation for our queue of packets to transmit.
 
 | # | Basic idea | Relevance to our project |
 | - | - | - |
@@ -27,3 +27,21 @@ There are special functions that the compiler uses called `pvPortMalloc` and `vP
 |3| Uses standard `malloc` and `free` functions temporarily suspends the scheduler to maintain thread safety | This would be a convenience factor more than anything, no real benefits for us imo|
 |4| Allocates memory from heap at start of program then hands it out using first fit. Supports coalescencing. Non deterministic, but faster than most standard `malloc` and `free`| Seems useful for us since we will have a very simple case of dynamic memory usage where no fragmentation will occur|
 |5| Like 4 but supports multiple memory spaces| We only need 1 memory space so not necessary. 
+
+### Scheduling
+Threads/Processes are referred to as tasks in all documentation so I will follow that as well. Each task is implemented as a c function that runs forever and never exits. If a task is no longer needed to run it should be deleted rather than exited.
+Tasks can be in one of 2 main states, running or not running. When running the processor is executing its code, when it is not running it is dormant waiting to start where it left off in its code.
+
+#### `xTaskCreate()`
+`xTaskCreate` is the super complicated function that initializes a task in the main loop. It looks like this
+`BaseType_t xTaskCreate( TaskFunction_t pvTaskCode, const char* const pcName, uint16_t usStackDepth, void *pvParameters, UBaseType_t uxPriority, TaskHandle_t *pxCreatedTask);`
+
+|Parameter| Summery |
+| - | - |
+| pvTaskCode| pointer to the function that implements the task |
+| pcName | a name for the task used only in debugging| 
+| usStackDepth | each task gets its own stack. This function tells the kernal how large to make the stack. The number isn't the amount of bits, but the number of words the stack can hold. This number will be a guess for us |
+|pvParameters | input to task |
+|uxPriority| The priority at which the task will execute, where 0 is the lowest priority(number syntax choice)|
+|pxCreatedTask| Optional pointer to the task created used for referencing the task. We won't need this so we can just set it to NULL|
+|Return value | either pdPASS or pdFAIL |
