@@ -47,5 +47,39 @@ Tasks can be in one of 2 main states, running or not running. When running the p
 |Return value | either pdPASS or pdFAIL |
 
 #### Scheduling Algorithm 
+The default scheduling algorithm for FreeRTOS is a round robin system with preemption where low priority tasks get preempted by higher priority tasks.
+
+
+
+### Queues
+Queues are the primary data structure used for sending data from task to task. Queues are pass by value not by reference which is good for us. Each queue needs to have a data size and a max number of data values that can fit into the queue(the queue length). There is a blocked state that tasks can go into while waiting for a read that will be useful for us. We should consider whether to use multiple queues for the different data sizes or to use one queue of max size.
+
+#### Relevant APIs
+
+##### `xQueueCreate()`
+`QueueHandle_t xQueueCreate( UBaseType_t uxQueueLength, UBaseType_t uxItemSize );`
+|Parameter | Desc |
+| - | - |
+|`uxQueueLength`| Max number of items a queue can hold |
+| `uxItemSize` | Max size of each data items in bytes |
+
+##### `xQueueSendToBack()`
+`BaseType_t xQueueSendToBack( QueueHandle_t xQueue, const void * pvItemToQueue, TickType_t xTicksToWait );`
+| Parameter | Desc |
+| - | - |
+| `xQueue` | The Handle to the queue |
+| `pvItemToQueue`| A pointer to the data to be copied to the queue|
+| `xTicksToWait` | The amount of time to wait if the queue is full shouldn't come up for us |
+
+##### `xQueueReceive()`
+`BaseType_t xQueueReceive( QueueHandle_t xQueue, void * const pvBuffer, TickType_t xTicksToWait );`
+| Parameter | Desc |
+|-|-|
+| `xQueue` | Queue handle |
+| `pvBuffer` | A pointer to the memory where the data will be copied |
+| `xTicksToWait` | Number of ticks to block for until data is available. portMAX_DELAY will block indefinitely |
+
+
+
 
 
